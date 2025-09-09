@@ -1,0 +1,52 @@
+classDiagram
+direction LR
+
+    class Location {
+        - id: Int
+        - name: String
+        - description: String
+        - latitude: Double
+        - longitude: Double
+    }
+
+    class Mineral {
+        - id: Int
+        - name: String?
+        - luster: Set<String>
+        - colors: Set<String>
+        - hardness: Double?
+        - fracture: Fracture
+    }
+
+    class Employee {
+        - id: Int
+        - firstName: String
+        - lastName: String
+        - phone: String
+        - hourlyWage: Double
+    }
+
+    class Shift {
+        - dayOfWeek: DayOfWeek
+        - startTime: LocalTime
+        - endTime: LocalTime
+    }
+%%Place under here%%
+    class LocationRepository
+    class MineralRepository
+    class EmployeeRepository
+
+    class PayrollService {
+        + calculatePaycheck(e: Employee) Double
+        + calculateAll() Map<Employee, Double>
+    }
+
+    class MineralService {
+        + sortByName() List<Mineral>
+        + filter(...) List<Mineral>
+        + search(name: String) Mineral?
+    }
+
+Location "Is at" o-- Mineral
+Employee "Has" o--  Shift
+Employee "Works at" -- Location
