@@ -1,9 +1,11 @@
 package org.example
 import org.example.repository.LocationRepo
+import org.example.cli.locationMenu
 
 fun main() {
-    val repo = LocationRepo()
 
+    val repo = LocationRepo()
+    //val locationMenu = LocationMenu()
 
     // Add locations
     repo.addLocation("Oslo", "Capital", 59.91, 10.75)
@@ -13,10 +15,13 @@ fun main() {
     println(repo.listAll())
 
     // Update Trondheim’s description + coordinates
-    val updated = repo.updateLocation(l2.id, "Trondheim", "Student city", 63.44, 10.40)
+    //val updated = repo.updateLocation(l2.id, "Trondheim", "Student city", 63.44, 10.40)
 
-    println("\nUpdate success? $updated")
+    //println("\nUpdate success? $updated")
 
-    println("\nAfter update:")
-    println(repo.listAll())
+    //println("\nAfter update:")
+    //println(repo.listAll())
+
+
+    locationMenu(repo)
 }
