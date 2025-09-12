@@ -23,6 +23,8 @@ class LocationRepo {
 
     fun listAll() : List<Location>  = locations.toList()
 
+    // fun listIdAndName() : List<Location> = locations.indexOfFirst { }
+
     fun updateLocation(id: Int, newName: String, newDescription: String, newLat: Double, newLon: Double): Boolean {
         val index = locations.indexOfFirst { it.id == id }
         if (index != -1) {

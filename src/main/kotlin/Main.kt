@@ -9,7 +9,7 @@ fun main() {
 
     // Add locations
     repo.addLocation("Oslo", "Capital", 59.91, 10.75)
-    val l2 = repo.addLocation("Trondheim", "NTNU city", 63.43, 10.39)
+    repo.addLocation("Trondheim", "NTNU city", 63.43, 10.39)
 
     println("Initial list:")
     println(repo.listAll())
@@ -23,5 +23,5 @@ fun main() {
     //println(repo.listAll())
 
 
-    locationMenu(repo)
+    locationMenu(repo) // TODO Retry loop for only lat and lon
 }
