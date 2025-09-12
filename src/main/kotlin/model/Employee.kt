@@ -1,4 +1,8 @@
 package org.example.model
 
-class Employee {
-}
+data class Employee (
+    val firstName: String,
+    val lastName: String,
+    val email: String,
+    val employeeID : Int
+)
