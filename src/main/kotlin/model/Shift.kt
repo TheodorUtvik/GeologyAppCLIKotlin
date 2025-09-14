@@ -1,4 +1,7 @@
 package org.example.model
 
-class Shift {
-}
+data class Shift(
+    val dayOfWeek: String,     // could also use DayOfWeek
+    val startTime: String,     // simplify as String for now (HH:mm)
+    val endTime: String
+)

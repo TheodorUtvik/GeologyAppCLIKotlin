@@ -1,4 +1,4 @@
 package org.example.cli
 
-class EmployeeMenu {
+class EmployeeMenua {
 }
