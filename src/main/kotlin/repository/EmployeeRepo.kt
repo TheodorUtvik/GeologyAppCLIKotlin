@@ -15,6 +15,7 @@ class EmployeeRepo {
 
     fun listAll(): List<Employee> = employees.toList()
 
+
     fun getById(id: Int): Employee? = employees.find { it.id == id }
 
     fun updateEmployee(id: Int, newFirst: String, newLast: String, newPhone: String, newWage: Double): Boolean {
@@ -39,4 +40,6 @@ class EmployeeRepo {
 
     fun getByLocation(locationId: Int): List<Employee> =
         employees.filter { it.locations.contains(locationId) }
+
+
 }

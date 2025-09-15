@@ -38,6 +38,9 @@ class LocationRepo {
     fun deleteLocation(id: Int) {
         locations.removeIf { it.id == id }
     }
+
+    fun getById(id: Int): Location? = locations.find { it.id == id }
+
 }
 
 

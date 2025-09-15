@@ -1,5 +1,6 @@
 package org.example.cli
 
+import org.example.model.Employee
 import org.example.repository.EmployeeRepo
 import org.example.repository.LocationRepo
 
@@ -67,16 +68,25 @@ fun employeeMenu(empRepo: EmployeeRepo, locRepo: LocationRepo) {
 
             4 -> { // List all
                 val all = empRepo.listAll()
-                if (all.isEmpty()) println("No employees found.")
-                else all.forEach { println(it) }
+                if (all.isEmpty()) {
+                    println("No employees found.")
+                } else {
+                    all.forEach { printEmployee(it, locRepo) } // pretty-print with location names
+                }
             }
+
 
             5 -> { // Show by ID
                 println("Enter ID:")
                 val id = readLine()?.toIntOrNull()
                 val emp = id?.let { empRepo.getById(it) }
-                println(emp ?: "Not found")
+                if (emp != null) {
+                    printEmployee(emp, locRepo) // shows location names
+                } else {
+                    println("Not found")
+                }
             }
+
 
             6 -> { // Sort by last name
                 val sorted = empRepo.sortByLastName()
@@ -115,3 +125,18 @@ fun employeeMenu(empRepo: EmployeeRepo, locRepo: LocationRepo) {
         }
     }
 }
+
+fun printEmployee(emp: Employee, locRepo: LocationRepo) {
+    val locationNames = if (emp.locations.isEmpty()) {
+        "None"
+    } else {
+        emp.locations.mapNotNull { id -> locRepo.getById(id)?.name }.joinToString(", ")
+    }
+
+    println(
+        "Employee(id=${emp.id}, name=${emp.firstName} ${emp.lastName}, " +
+                "phone=${emp.phone}, hourlyWage=${emp.hourlyWage}, " +
+                "locations=$locationNames)"
+    )
+}
+
