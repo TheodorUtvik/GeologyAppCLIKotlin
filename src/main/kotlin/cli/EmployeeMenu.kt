@@ -1,8 +1,9 @@
 package org.example.cli
 
 import org.example.repository.EmployeeRepo
+import org.example.repository.LocationRepo
 
-fun employeeMenu(repo: EmployeeRepo) {
+fun employeeMenu(empRepo: EmployeeRepo, locRepo: LocationRepo) {
     while (true) {
         println("\n=== Employee Menu ===")
         println("1. Add Employee")
@@ -11,7 +12,7 @@ fun employeeMenu(repo: EmployeeRepo) {
         println("4. List All Employees")
         println("5. Show Employee by ID")
         println("6. Sort by Last Name")
-        println("7. Workers at Location")
+        println("7. Assign Location to Employee")
         println("0. Back")
 
         when (readLine()?.toIntOrNull()) {
@@ -20,22 +21,95 @@ fun employeeMenu(repo: EmployeeRepo) {
                 println("Last name:"); val last = readLine().orEmpty()
                 println("Phone:"); val phone = readLine().orEmpty()
                 println("Hourly wage:"); val wage = readLine()?.toDoubleOrNull() ?: 0.0
-                val emp = repo.addEmployee(first, last, phone, wage)
-                println("Added: $emp")
+
+                // Show available locations
+                val allLocations = locRepo.listAll()
+                if (allLocations.isNotEmpty()) {
+                    println("Available Locations:")
+                    allLocations.forEach { println("ID=${it.id}, ${it.name}") }
+                    println("Enter location IDs (comma-separated), or leave blank for none:")
+                    val emp = empRepo.addEmployee(first, last, phone, wage)
+                    println("Added: $emp")
+                } else {
+                    println("No locations exist yet — employee will have no assigned location.")
+                    val emp = empRepo.addEmployee(first, last, phone, wage)
+                    println("Added: $emp")
+                }
             }
-            2 -> println("TODO: Update employee")
-            3 -> println("TODO: Delete employee")
-            4 -> repo.listAll().forEach { println(it) }
-            5 -> {
-                println("Enter ID:"); val id = readLine()?.toIntOrNull()
-                val emp = id?.let { repo.getById(it) }
+
+            2 -> { // Update
+                println("Enter ID to update:")
+                val id = readLine()?.toIntOrNull()
+                if (id != null) {
+                    val emp = empRepo.getById(id)
+                    if (emp == null) {
+                        println("No employee found with ID $id")
+                    } else {
+                        println("Current: $emp")
+                        println("New first name:"); val newFirst = readLine().orEmpty()
+                        println("New last name:"); val newLast = readLine().orEmpty()
+                        println("New phone:"); val newPhone = readLine().orEmpty()
+                        println("New hourly wage:"); val newWage = readLine()?.toDoubleOrNull() ?: emp.hourlyWage
+                        val updated = empRepo.updateEmployee(id, newFirst, newLast, newPhone, newWage)
+                        println("Update success? $updated")
+                    }
+                }
+            }
+
+            3 -> { // Delete
+                println("Enter ID to delete:")
+                val id = readLine()?.toIntOrNull()
+                if (id != null) {
+                    val deleted = empRepo.deleteEmployee(id)
+                    println("Deleted? $deleted")
+                }
+            }
+
+            4 -> { // List all
+                val all = empRepo.listAll()
+                if (all.isEmpty()) println("No employees found.")
+                else all.forEach { println(it) }
+            }
+
+            5 -> { // Show by ID
+                println("Enter ID:")
+                val id = readLine()?.toIntOrNull()
+                val emp = id?.let { empRepo.getById(it) }
                 println(emp ?: "Not found")
             }
-            6 -> repo.sortByLastName().forEach { println(it) }
-            7 -> {
-                println("Enter location ID:"); val locId = readLine()?.toIntOrNull()
-                if (locId != null) repo.getByLocation(locId).forEach { println(it) }
+
+            6 -> { // Sort by last name
+                val sorted = empRepo.sortByLastName()
+                if (sorted.isEmpty()) println("No employees found.")
+                else sorted.forEach { println(it) }
             }
+
+            7 -> { // Assign location
+                println("Enter Employee ID:")
+                val empId = readLine()?.toIntOrNull()
+                val employee = empId?.let { empRepo.getById(it) }
+                if (employee == null) {
+                    println("No employee found.")
+                } else {
+                    println("Available Locations:")
+                    val locations = locRepo.listAll()
+                    if (locations.isEmpty()) {
+                        println("No locations exist.")
+                    } else {
+                        locations.forEach { println("ID=${it.id}, ${it.name}") }
+                        println("Enter Location ID to assign:")
+                        val locId = readLine()?.toIntOrNull()
+                        val location = locId?.let { id -> locations.find { it.id == id } }
+                        if (location != null) {
+                            employee.locations.add(location.id)
+                            println("Assigned ${location.name} to ${employee.firstName} ${employee.lastName}")
+                        } else {
+                            println("Invalid location ID.")
+                        }
+                    }
+                }
+            }
+
             0 -> return
             else -> println("Invalid choice")
         }
