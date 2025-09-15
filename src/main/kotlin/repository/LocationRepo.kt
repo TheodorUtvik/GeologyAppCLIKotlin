@@ -41,6 +41,15 @@ class LocationRepo {
 
     fun getById(id: Int): Location? = locations.find { it.id == id }
 
+    fun addMineralToLocation(locationId: Int, mineralId: Int): Boolean {
+        val loc = getById(locationId)
+        return if (loc != null) {
+            loc.minerals.add(mineralId)
+            true
+        } else false
+    }
+
+
 }
 
 

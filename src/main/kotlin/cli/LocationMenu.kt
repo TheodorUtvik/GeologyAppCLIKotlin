@@ -8,6 +8,8 @@ fun locationMenu(repo: LocationRepo) {
         println("2. Update Location")
         println("3. Delete Location")
         println("4. List All Locations")
+        println("5. Show Minerals at Location")
+        println("6. Assign Mineral to Location")
         println("0. Back to Main Menu")
 
         when (readLine()?.toIntOrNull()) { // Add location
@@ -99,6 +101,35 @@ fun locationMenu(repo: LocationRepo) {
                     all.forEach { println(it) }
                 }
             }
+
+            5 -> {
+                println("Enter location ID:")
+                val locId = readLine()?.toIntOrNull()
+                val location = locId?.let { repo.getById(it) }
+                if (location != null) {
+                    if (location.minerals.isEmpty()) {
+                        println("No minerals recorded at ${location.name}")
+                    } else {
+                        println("Minerals at ${location.name}: ${location.minerals}")
+                        // Later, if you pass MineralRepo here, you could resolve IDs to names
+                    }
+                } else {
+                    println("Location not found.")
+                }
+            }
+
+            6 -> { // Assign mineral to location
+                println("Enter Location ID:")
+                val locId = readLine()?.toIntOrNull()
+                println("Enter Mineral ID:")
+                val mineralId = readLine()?.toIntOrNull()
+
+                if (locId != null && mineralId != null) {
+                    val success = repo.addMineralToLocation(locId, mineralId)
+                    println(if (success) "Assigned Mineral $mineralId to Location $locId" else "Failed: Location not found")
+                }
+            }
+
 
             0 -> return
             else -> println("Invalid choice")
