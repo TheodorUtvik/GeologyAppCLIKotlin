@@ -5,6 +5,11 @@ import org.example.repository.LocationRepo
 import org.example.repository.MineralRepo
 import org.example.service.MineralService
 
+/**
+ * Main menu for the CLI application.
+ * Allows navigation to Employee, Location, and Mineral menus.
+ */
+
 fun mainMenu(
     empRepo: EmployeeRepo,
     locRepo: LocationRepo,

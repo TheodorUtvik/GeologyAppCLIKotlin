@@ -2,7 +2,19 @@ package org.example.cli
 import org.example.repository.LocationRepo
 import org.example.repository.MineralRepo
 
+/**
+ * Handles the Location Menu in the CLI application.
+ * Allows users to add, update, delete, list locations,
+ * show minerals at a location, and assign minerals to locations.
+ *
+ * @param repo Repository for location data.
+ * @param minRepo Repository for mineral data.
+ */
+
 fun locationMenu(repo: LocationRepo, minRepo: MineralRepo) {
+    /**
+     * Main loop for the location menu.
+     */
     while (true) {
         println("\n === Location Menu ===")
         println("1. Add Location")
@@ -13,6 +25,9 @@ fun locationMenu(repo: LocationRepo, minRepo: MineralRepo) {
         println("6. Assign Mineral to Location")
         println("0. Back to Main Menu")
 
+        /**
+         * Handle user input for menu selection to activate repo methods.
+         */
         when (readLine()?.toIntOrNull()) { // Add location
             1 -> {
                 while (true) {

@@ -3,7 +3,18 @@ package org.example.cli
 import org.example.repository.MineralRepo
 import org.example.service.MineralService
 
+/**
+ * Menu for managing minerals.
+ * Provides options to add, update, delete, list, sort, filter, and search minerals.
+ *
+ * @param minRepo Repository for mineral data.
+ * @param minService Service for mineral operations.
+ */
+
 fun mineralMenu(minRepo: MineralRepo, minService: MineralService) {
+    /**
+     * Main loop for the mineral menu.
+     */
     while (true) {
         println("\n=== Mineral Menu ===")
         println("1. Add Mineral")
@@ -18,6 +29,9 @@ fun mineralMenu(minRepo: MineralRepo, minService: MineralService) {
         println("10. Search by Name")
         println("0. Back")
 
+        /**
+         * Handle user input for menu selection to activate repo/service methods.
+         */
         when (readLine()?.toIntOrNull()) {
             1 -> {
                 println("Enter name (or leave blank if unknown):")
@@ -72,6 +86,9 @@ fun mineralMenu(minRepo: MineralRepo, minService: MineralService) {
                 }
             }
 
+            /**
+             * filtering methods use the MineralService
+             */
             4 -> minRepo.listAll().forEach { println(it) }
             5 -> minService.sortByName().forEach { println(it) }
             6 -> { println("Enter name:"); val n = readLine().orEmpty(); minService.filterByName(n).forEach { println(it) } }

@@ -37,6 +37,9 @@ fun employeeMenu(empRepo: EmployeeRepo, locRepo: LocationRepo) {
         println("10. Calculate paycheck for all employees")
         println("0. Back")
 
+        /**
+         * Handle user input for menu selection to activate repo methods.
+         */
         when (readLine()?.toIntOrNull()) {
             1 -> {
                 println("First name:"); val first = readLine().orEmpty()
@@ -208,6 +211,12 @@ fun employeeMenu(empRepo: EmployeeRepo, locRepo: LocationRepo) {
     }
 }
 
+/**
+ * Pretty-print an employee, resolving location IDs to names.
+ *
+ * @param emp The employee to print.
+ * @param locRepo Repository to look up location names.
+ */
 fun printEmployee(emp: Employee, locRepo: LocationRepo) {
     val locationNames = if (emp.locations.isEmpty()) "None"
     else emp.locations.mapNotNull { id -> locRepo.getById(id)?.name }.joinToString(", ")
