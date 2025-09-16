@@ -1,7 +1,8 @@
 package org.example.cli
 import org.example.repository.LocationRepo
+import org.example.repository.MineralRepo
 
-fun locationMenu(repo: LocationRepo) {
+fun locationMenu(repo: LocationRepo, minRepo: MineralRepo) {
     while (true) {
         println("\n === Location Menu ===")
         println("1. Add Location")
@@ -102,33 +103,68 @@ fun locationMenu(repo: LocationRepo) {
                 }
             }
 
-            5 -> {
-                println("Enter location ID:")
-                val locId = readLine()?.toIntOrNull()
-                val location = locId?.let { repo.getById(it) }
-                if (location != null) {
-                    if (location.minerals.isEmpty()) {
-                        println("No minerals recorded at ${location.name}")
-                    } else {
-                        println("Minerals at ${location.name}: ${location.minerals}")
-                        // Later, if you pass MineralRepo here, you could resolve IDs to names
-                    }
+            5 -> { // Show minerals at a location
+                val locations = repo.listAll()
+                if (locations.isEmpty()) {
+                    println("No locations available.")
                 } else {
-                    println("Location not found.")
+                    println("Available Locations:")
+                    locations.forEach { println("ID=${it.id}, ${it.name}") }
+
+                    println("Enter Location ID:")
+                    val locId = readLine()?.toIntOrNull()
+                    val loc = locId?.let { repo.getById(it) }
+                    if (loc != null) {
+                        if (loc.minerals.isEmpty()) {
+                            println("No minerals recorded at ${loc.name}")
+                        } else {
+                            println("Minerals at ${loc.name} has ID: ${loc.minerals}")
+                            // If you pass MineralRepo here, you can resolve IDs to names
+                        }
+                    } else {
+                        println("Location not found.")
+                    }
                 }
             }
 
             6 -> { // Assign mineral to location
-                println("Enter Location ID:")
-                val locId = readLine()?.toIntOrNull()
-                println("Enter Mineral ID:")
-                val mineralId = readLine()?.toIntOrNull()
+                val locations = repo.listAll()
+                if (locations.isEmpty()) {
+                    println("No locations available.")
+                } else {
+                    println("Available Locations:")
+                    locations.forEach { println("ID=${it.id}, ${it.name}") }
 
-                if (locId != null && mineralId != null) {
-                    val success = repo.addMineralToLocation(locId, mineralId)
-                    println(if (success) "Assigned Mineral $mineralId to Location $locId" else "Failed: Location not found")
+                    println("Enter Location ID:")
+                    val locId = readLine()?.toIntOrNull()
+                    val loc = locId?.let { repo.getById(it) }
+
+                    if (loc != null) {
+                        // Show minerals to pick from
+                        val minerals = minRepo.listAll()
+                        if (minerals.isEmpty()) {
+                            println("No minerals available. Add some first.")
+                        } else {
+                            println("Available Minerals:")
+                            minerals.forEach { println("ID=${it.id}, ${it.name}") }
+
+                            println("Enter Mineral ID to assign:")
+                            val mineralId = readLine()?.toIntOrNull()
+                            val mineral = mineralId?.let { id -> minRepo.getById(id) }
+
+                            if (mineral != null) {
+                                loc.minerals.add(mineral.id)
+                                println("Assigned ${mineral.name} to ${loc.name}")
+                            } else {
+                                println("Invalid mineral ID.")
+                            }
+                        }
+                    } else {
+                        println("Invalid location ID.")
+                    }
                 }
             }
+
 
 
             0 -> return

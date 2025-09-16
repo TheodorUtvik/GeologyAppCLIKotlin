@@ -29,7 +29,7 @@ fun main() {
     //employeeMenu(employeeRepo, locationRepo)
 
     // If you want to test locations instead:
-    locationMenu(locationRepo)
+    locationMenu(locationRepo, mineralRepo)
 
     //println("=== Mineral Repo ===")
     //mineralMenu(mineralRepo)
