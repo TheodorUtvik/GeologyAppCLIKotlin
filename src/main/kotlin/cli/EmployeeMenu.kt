@@ -4,8 +4,12 @@ import org.example.model.Employee
 import org.example.model.Shift
 import org.example.repository.EmployeeRepo
 import org.example.repository.LocationRepo
+import org.example.service.PayrollService
 
 fun employeeMenu(empRepo: EmployeeRepo, locRepo: LocationRepo) {
+
+    val payroll = PayrollService()
+
     while (true) {
         println("\n=== Employee Menu ===")
         println("1. Add Employee")
@@ -16,6 +20,8 @@ fun employeeMenu(empRepo: EmployeeRepo, locRepo: LocationRepo) {
         println("6. Sort by Last Name")
         println("7. Assign Location to Employee")
         println("8. Assign Shift to Employee")
+        println("9. Calculate paycheck for employee")
+        println("10. Calculate paycheck for all employees")
         println("0. Back")
 
         when (readLine()?.toIntOrNull()) {
@@ -145,6 +151,31 @@ fun employeeMenu(empRepo: EmployeeRepo, locRepo: LocationRepo) {
                     println("Added shift $day $start–$end to ${employee.firstName} ${employee.lastName}")
                 }
             }
+
+            9 -> {
+                println("Enter Employee ID:")
+                val empId = readLine()?.toIntOrNull()
+                val employee = empId?.let { empRepo.getById(it) }
+                if (employee != null) {
+                    val pay = payroll.calculatePaycheck(employee)
+                    println("Paycheck for ${employee.firstName} ${employee.lastName}: $pay")
+                } else {
+                    println("Employee not found.")
+                }
+            }
+
+            10 -> {
+                val all = empRepo.listAll()
+                if (all.isEmpty()) {
+                    println("No employees found.")
+                } else {
+                    val result = payroll.calculateAll(all)
+                    result.forEach { (emp, pay) ->
+                        println("${emp.firstName} ${emp.lastName}: $pay")
+                    }
+                }
+            }
+
 
 
             0 -> return
