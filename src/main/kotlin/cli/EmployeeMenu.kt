@@ -152,19 +152,30 @@ fun employeeMenu(empRepo: EmployeeRepo, locRepo: LocationRepo) {
                 }
             }
 
-            9 -> {
-                println("Enter Employee ID:")
-                val empId = readLine()?.toIntOrNull()
-                val employee = empId?.let { empRepo.getById(it) }
-                if (employee != null) {
-                    val pay = payroll.calculatePaycheck(employee)
-                    println("Paycheck for ${employee.firstName} ${employee.lastName}: $pay")
+            9 -> { // Check paycheck for one employee
+                val allEmp = empRepo.listAll()
+                if (allEmp.isEmpty()) {
+                    println("No employees found.")
                 } else {
-                    println("Employee not found.")
+                    println("Available employees:")
+                    allEmp.forEach { emp ->
+                        println("ID=${emp.id}, Name=${emp.firstName} ${emp.lastName}")
+                    }
+
+                    println("Enter Employee ID:")
+                    val empId = readLine()?.toIntOrNull()
+                    val employee = empId?.let { empRepo.getById(it) }
+                    if (employee != null) {
+                        val pay = payroll.calculatePaycheck(employee)
+                        println("Paycheck for ${employee.firstName} ${employee.lastName}: ${pay}kr.")
+                    } else {
+                        println("Employee not found.")
+                    }
                 }
             }
 
-            10 -> {
+
+            10 -> { // Calculate paycheck for all.
                 val all = empRepo.listAll()
                 if (all.isEmpty()) {
                     println("No employees found.")
