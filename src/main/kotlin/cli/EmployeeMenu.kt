@@ -6,10 +6,23 @@ import org.example.repository.EmployeeRepo
 import org.example.repository.LocationRepo
 import org.example.service.PayrollService
 
+/**
+ * Menu for managing employees in a CLI application.
+ * Allows adding, updating, deleting, listing, and assigning locations/shifts to employees.
+ * Also includes payroll calculations.
+ *
+ * @param empRepo Repository for employee data.
+ * @param locRepo Repository for location data.
+ */
+
+
 fun employeeMenu(empRepo: EmployeeRepo, locRepo: LocationRepo) {
 
     val payroll = PayrollService()
 
+    /**
+     * Main loop for the employee menu.
+     */
     while (true) {
         println("\n=== Employee Menu ===")
         println("1. Add Employee")
