@@ -1,6 +1,7 @@
 package org.example.cli
 
 import org.example.model.Employee
+import org.example.model.Shift
 import org.example.repository.EmployeeRepo
 import org.example.repository.LocationRepo
 
@@ -14,6 +15,7 @@ fun employeeMenu(empRepo: EmployeeRepo, locRepo: LocationRepo) {
         println("5. Show Employee by ID")
         println("6. Sort by Last Name")
         println("7. Assign Location to Employee")
+        println("8. Assign Shift to Employee")
         println("0. Back")
 
         when (readLine()?.toIntOrNull()) {
@@ -120,6 +122,31 @@ fun employeeMenu(empRepo: EmployeeRepo, locRepo: LocationRepo) {
                 }
             }
 
+            8 -> {
+                println("Enter Employee ID:")
+                val empId = readLine()?.toIntOrNull()
+                val employee = empId?.let { empRepo.getById(it) }
+
+                if (employee == null) {
+                    println("No employee found.")
+                } else {
+                    println("Enter day of week (e.g., Monday):")
+                    val day = readLine().orEmpty()
+
+                    println("Enter start time (HH:mm):")
+                    val start = readLine().orEmpty()
+
+                    println("Enter end time (HH:mm):")
+                    val end = readLine().orEmpty()
+
+                    val shift = Shift(day, start, end)
+                    employee.shifts.add(shift)
+
+                    println("Added shift $day $start–$end to ${employee.firstName} ${employee.lastName}")
+                }
+            }
+
+
             0 -> return
             else -> println("Invalid choice")
         }
@@ -127,16 +154,17 @@ fun employeeMenu(empRepo: EmployeeRepo, locRepo: LocationRepo) {
 }
 
 fun printEmployee(emp: Employee, locRepo: LocationRepo) {
-    val locationNames = if (emp.locations.isEmpty()) {
-        "None"
-    } else {
-        emp.locations.mapNotNull { id -> locRepo.getById(id)?.name }.joinToString(", ")
-    }
+    val locationNames = if (emp.locations.isEmpty()) "None"
+    else emp.locations.mapNotNull { id -> locRepo.getById(id)?.name }.joinToString(", ")
+
+    val shiftDetails = if (emp.shifts.isEmpty()) "None"
+    else emp.shifts.joinToString("; ") { "${it.dayOfWeek} ${it.startTime}-${it.endTime}" }
 
     println(
         "Employee(id=${emp.id}, name=${emp.firstName} ${emp.lastName}, " +
                 "phone=${emp.phone}, hourlyWage=${emp.hourlyWage}, " +
-                "locations=$locationNames)"
+                "locations=$locationNames, shifts=$shiftDetails)"
     )
 }
+
 

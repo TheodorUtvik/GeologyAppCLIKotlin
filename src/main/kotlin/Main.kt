@@ -25,11 +25,11 @@ fun main() {
     mineralRepo.addMineral("Garnet", "Vitreous/Resinous", "Red", 6.5, "Conchoidal")
 
 
-    //println("=== Test Employee Menu ===")
-    //employeeMenu(employeeRepo, locationRepo)
+    println("=== Test Employee Menu ===")
+    employeeMenu(employeeRepo, locationRepo)
 
     // If you want to test locations instead:
-    locationMenu(locationRepo, mineralRepo)
+    //locationMenu(locationRepo, mineralRepo)
 
     //println("=== Mineral Repo ===")
     //mineralMenu(mineralRepo)
