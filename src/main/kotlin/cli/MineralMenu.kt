@@ -1,8 +1,9 @@
 package org.example.cli
 
 import org.example.repository.MineralRepo
+import org.example.service.MineralService
 
-fun mineralMenu(minRepo: MineralRepo) {
+fun mineralMenu(minRepo: MineralRepo, minService: MineralService) {
     while (true) {
         println("\n=== Mineral Menu ===")
         println("1. Add Mineral")
@@ -72,17 +73,16 @@ fun mineralMenu(minRepo: MineralRepo) {
             }
 
             4 -> minRepo.listAll().forEach { println(it) }
-            5 -> minRepo.sortByName().forEach { println(it) }
-            6 -> { println("Enter name:"); val n = readLine().orEmpty(); minRepo.filterByName(n).forEach { println(it) } }
-            7 -> { println("Enter color:"); val c = readLine().orEmpty(); minRepo.filterByColor(c).forEach { println(it) } }
-            8 -> { println("Enter fracture:"); val f = readLine().orEmpty(); minRepo.filterByFracture(f).forEach { println(it) } }
+            5 -> minService.sortByName().forEach { println(it) }
+            6 -> { println("Enter name:"); val n = readLine().orEmpty(); minService.filterByName(n).forEach { println(it) } }
+            7 -> { println("Enter color:"); val c = readLine().orEmpty(); minService.filterByColor(c).forEach { println(it) } }
+            8 -> { println("Enter fracture:"); val f = readLine().orEmpty(); minService.filterByFracture(f).forEach { println(it) } }
             9 -> {
                 println("Enter min hardness:"); val min = readLine()?.toDoubleOrNull() ?: 1.0
                 println("Enter max hardness:"); val max = readLine()?.toDoubleOrNull() ?: 10.0
-                minRepo.filterByHardness(min, max).forEach { println(it) }
+                minService.filterByHardness(min, max).forEach { println(it) }
             }
-            10 -> { println("Enter name:"); val n = readLine().orEmpty(); println(minRepo.searchByName(n) ?: "Not found") }
-
+            10 -> { println("Enter name:"); val n = readLine().orEmpty(); println(minService.searchByName(n) ?: "Not found") }
             0 -> return
             else -> println("Invalid choice")
         }
